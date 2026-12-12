@@ -6,6 +6,7 @@ import Create from "./__components/Create";
 import Edit from "./__components/Edit";
 import AddGroup from "./__components/AddGroup";
 import ArchiveStudent from "./__components/Archive";
+import StudentPrice from "../Shared/StudentPrice";
 import QuickPayment from "./__components/QuickPayment";
 import Loading from "../../Other/UI/Loadings/Loading";
 import { NavLink } from "react-router-dom";
@@ -151,9 +152,7 @@ export default function Student() {
                                             </td>
                                             <td style={{ fontWeight: 600 }}>{s.full_name}</td>
                                             <td style={{ color: 'var(--text-secondary)' }}>{s.phone || "—"}</td>
-                                            <td style={{ color: 'var(--text-secondary)' }}>
-                                                {s.price ? Number(s.price).toLocaleString('ru-RU') + " so\u2018m" : "—"}
-                                            </td>
+                                            <td><StudentPrice student={s} /></td>
                                             <td>
                                                 <span className={s.is_active ? 'badge badge-active' : 'badge badge-inactive'}>
                                                     {s.is_active ? "Faol" : "Arxivda"}

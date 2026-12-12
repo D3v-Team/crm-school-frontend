@@ -7,6 +7,7 @@ import { Wallet, TrendingUp, TrendingDown, Users, RefreshCw, Calendar, CreditCar
 import Loading from '../../../Other/UI/Loadings/Loading';
 import Modal from '../../../Other/UI/Modal/Modal';
 import { Alert } from '../../../Other/UI/Alert/Alert';
+import StudentPrice from '../../Shared/StudentPrice';
 
 const MONTHS = ["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentyabr","Oktyabr","Noyabr","Dekabr"];
 const METHODS = [
@@ -213,6 +214,7 @@ export default function StudentsTab({ students = [] }) {
             const price = Number(student.price) || 0;
             return {
                 id: student.id,
+                student,
                 name: debtor?.full_name || student.full_name || '—',
                 phone: student.phone || debtor?.phone || '—',
                 required: Number(debtor?.required_amount ?? price) || 0,
@@ -224,6 +226,7 @@ export default function StudentsTab({ students = [] }) {
             .filter(debtor => !studentIds.has(debtor.student_id))
             .map(debtor => ({
                 id: debtor.student_id,
+                student: { id: debtor.student_id, full_name: debtor.full_name, price: debtor.price },
                 name: debtor.full_name || '—',
                 phone: debtor.phone || '—',
                 required: Number(debtor.required_amount) || 0,
@@ -316,7 +319,7 @@ export default function StudentsTab({ students = [] }) {
                         <thead>
                             <tr>
                                 <th>№</th><th>Ism</th><th>Telefon</th>
-                                <th>Kerakli</th><th>To'langan</th><th>Qarz</th>
+                                <th>Oylik narx</th><th>Kerakli</th><th>To'langan</th><th>Qarz</th>
                                 <th>Progress</th><th>Holat</th>
                                 {showPayment && <th>To'lov</th>}
                             </tr>
@@ -339,6 +342,8 @@ export default function StudentsTab({ students = [] }) {
                                             )}
                                         </td>
                                         <td style={{ color: 'var(--text-secondary)' }}>{r.phone}</td>
+                                        {/* Admin va kassir shu yerning o'zida narxni o'zgartira oladi */}
+                                        <td><StudentPrice student={r.student} compact /></td>
                                         <td>{fmt(r.required)}</td>
                                         <td style={{ color: 'var(--success)', fontWeight: 600 }}>{fmt(r.paid)}</td>
                                         <td style={{ color: r.debt > 0 ? 'var(--danger)' : 'var(--text-muted)', fontWeight: r.debt > 0 ? 700 : 400 }}>
