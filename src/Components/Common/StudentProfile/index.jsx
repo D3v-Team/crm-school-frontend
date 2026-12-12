@@ -16,6 +16,7 @@ import DeletePayment from "./DeletePayment";
 import FaceActions from "./FaceActions";
 import UnassignParent from "./UnassignParent";
 import GroupsSection from "./GroupsSection";
+import StudentPrice, { useCanEditPrice } from "../Shared/StudentPrice";
 import StudentScheduleTab from "./StudentScheduleTab";
 import { maxRangeEnd, validateExcelRange } from "../../../utils/files";
 import { getErrorMessage, readBlobError } from "../../../utils/errors";
@@ -670,6 +671,7 @@ export default function StudentProfile() {
     const student = data?.data || data;
     const authRole   = useSelector(s => s.auth.role);
     const authRoleForExport = authRole === 'admin' || authRole === 'super_admin';
+    const canEditPrice = useCanEditPrice();
     const rawPayment = useSelector(s => s.auth.is_payment);
     // super_admin va cashier uchun to'lov har doim ko'rsatiladi
     const is_payment = authRole === 'super_admin' || authRole === 'cashier' ? true : rawPayment;
@@ -751,7 +753,8 @@ export default function StudentProfile() {
                 <div style={{ display:'flex', flexWrap:'wrap', gap:14 }}>
                     {[
                         { icon:Phone,      label:'Telefon',    value:student.phone },
-                        { icon:DollarSign, label:"To'lov",     value: student.price ? fmt(student.price) : null },
+                        // Admin, super_admin va kassir narxni shu yerning o'zida o'zgartira oladi
+                        { icon:DollarSign, label:"Oylik narx", value: canEditPrice ? <StudentPrice student={student} compact /> : (student.price ? fmt(student.price) : null) },
                         { icon:User,       label:'Ota-ona',    value:student.parent?.full_name },
                         { icon:Calendar,   label:"Qo'shilgan", value:fmtDate(student.createdAt) },
                     ].filter(m => m.value).map(({ icon:Icon, label, value }) => (

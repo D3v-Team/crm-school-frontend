@@ -4,10 +4,11 @@ import { useLazyGetStudentsQuery } from "../../../store/services/student.api";
 import { useCreatePaymentMutation } from "../../../store/services/payment.api";
 import Loading from "../../Other/UI/Loadings/Loading";
 import Modal from "../../Other/UI/Modal/Modal";
+import StudentPrice from "../Shared/StudentPrice";
 import { Alert } from "../../Other/UI/Alert/Alert";
 import {
     ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight,
-    Search, Users, X, RefreshCw, Wallet, Eye, CreditCard, Plus,
+    Search, Users, X, RefreshCw, Eye, CreditCard, Plus,
 } from "lucide-react";
 import DebouncedSearchInput from "../../Other/UI/DebouncedSearchInput";
 
@@ -278,14 +279,7 @@ export default function CashierStudents() {
                                         </td>
                                         <td style={{ fontWeight: 600 }}>{s.full_name}</td>
                                         <td style={{ color: "var(--text-secondary)" }}>{s.phone || "—"}</td>
-                                        <td>
-                                            {s.price ? (
-                                                <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: "0.78rem", fontWeight: 700, color: "var(--accent)" }}>
-                                                    <Wallet size={12} />
-                                                    {Number(s.price).toLocaleString("ru-RU")} so'm
-                                                </span>
-                                            ) : "—"}
-                                        </td>
+                                        <td><StudentPrice student={s} /></td>
                                         <td>
                                             <span className={s.is_active ? "badge badge-active" : "badge badge-inactive"}>
                                                 {s.is_active ? "Faol" : "Nofaol"}

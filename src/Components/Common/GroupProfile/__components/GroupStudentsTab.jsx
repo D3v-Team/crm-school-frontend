@@ -8,6 +8,7 @@ import { Alert } from "../../../Other/UI/Alert/Alert";
 import Loading from "../../../Other/UI/Loadings/Loading";
 import Modal from "../../../Other/UI/Modal/Modal";
 import { Plus, Search, Trash2, Users, X } from "lucide-react";
+import StudentPrice from "../../Shared/StudentPrice";
 
 const getStudents = (response) => response?.data?.students || response?.students || [];
 const getRecords = (response) => response?.data?.records || [];
@@ -74,15 +75,16 @@ export default function GroupStudentsTab({ groupId }) {
             <div className="group-students-desktop-table data-table-wrap">
                 <table className="data-table">
                     <thead>
-                        <tr><th>O&apos;quvchi</th><th>Telefon</th><th>Ota-ona</th><th>Guruhga qo&apos;shilgan</th>{canManage && <th>Amallar</th>}</tr>
+                        <tr><th>O&apos;quvchi</th><th>Telefon</th><th>Oylik narx</th><th>Ota-ona</th><th>Guruhga qo&apos;shilgan</th>{canManage && <th>Amallar</th>}</tr>
                     </thead>
                     <tbody>
                         {students.length === 0 ? (
-                            <tr><td colSpan={canManage ? 5 : 4} style={{ textAlign: "center", padding: 32, color: "var(--text-muted)" }}>Guruhda o&apos;quvchi yo&apos;q</td></tr>
+                            <tr><td colSpan={canManage ? 6 : 5} style={{ textAlign: "center", padding: 32, color: "var(--text-muted)" }}>Guruhda o&apos;quvchi yo&apos;q</td></tr>
                         ) : students.map((student) => (
                             <tr key={student.id}>
                                 <td><Link to={`/student/${student.id}`} style={{ color: "var(--text-primary)", fontWeight: 600 }}>{student.full_name}</Link></td>
                                 <td>{student.phone || "—"}</td>
+                                <td><StudentPrice student={student} /></td>
                                 <td>{student.parent?.full_name || "—"}</td>
                                 <td>{joinedDate(student.joined_at || student.StudentGroup?.joined_at)}</td>
                                 {canManage && <td><button className="action-btn action-btn-danger" title="Guruhdan chiqarish" onClick={() => setPendingRemove(student)}><Trash2 size={14} /></button></td>}
@@ -113,6 +115,7 @@ export default function GroupStudentsTab({ groupId }) {
                         </div>
                         <div className="group-student-mobile-details">
                             <div><span>Telefon</span><strong>{student.phone || "—"}</strong></div>
+                            <div><span>Oylik narx</span><strong><StudentPrice student={student} compact /></strong></div>
                             <div><span>Ota-ona</span><strong>{student.parent?.full_name || "—"}</strong></div>
                             <div><span>Guruhga qo&apos;shilgan</span><strong>{joinedDate(student.joined_at || student.StudentGroup?.joined_at)}</strong></div>
                         </div>

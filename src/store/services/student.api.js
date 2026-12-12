@@ -67,6 +67,18 @@ export const studentApi = createApi({
                 { type: 'Student', id: 'LIST' },
             ],
         }),
+        // O'quvchining oylik narxi.
+        // Admin/super_admin: PUT /student/{id} { price } (qisman yangilash).
+        // Kassir: PATCH /student/{id}/price { price } — kassirga PUT yopiq (ism/telefonni o'zgartira olmasin).
+        updateStudentPrice: builder.mutation({
+            query: ({ id, price, asCashier }) => asCashier
+                ? { url: `/student/${id}/price`, method: 'PATCH', data: { price } }
+                : { url: `/student/${id}`, method: 'PUT', data: { price } },
+            invalidatesTags: (result, error, { id }) => [
+                { type: 'Student', id },
+                { type: 'Student', id: 'LIST' },
+            ],
+        }),
         // PATCH /api/student/{id}/assign-parent
         assignParent: builder.mutation({
             query: ({ id, data }) => ({
@@ -118,6 +130,7 @@ export const {
     useLazyGetStudentByIdQuery,
     useCreateStudentMutation,
     useUpdateStudentMutation,
+    useUpdateStudentPriceMutation,
     useDeleteStudentMutation,
     useAssignGroupMutation,
     useAssignParentMutation,

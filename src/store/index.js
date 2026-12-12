@@ -54,6 +54,14 @@ crossInvalidation.startListening({
         api.dispatch(groupScheduleApi.util.invalidateTags([{ type: 'GroupSchedule', id: 'LIST' }]));
     },
 });
+/* Narx o'zgarsa: guruh o'quvchilari ro'yxati (narx ustuni) va qarzdorlar/to'lov hisob-kitobi yangilanadi */
+crossInvalidation.startListening({
+    matcher: studentApi.endpoints.updateStudentPrice.matchFulfilled,
+    effect: (_, api) => {
+        api.dispatch(groupApi.util.invalidateTags(['Group']));
+        api.dispatch(paymentApi.util.invalidateTags(['Payment']));
+    },
+});
 crossInvalidation.startListening({
     matcher: isAnyOf(
         hikvisionApi.endpoints.uploadUserFace.matchFulfilled,
