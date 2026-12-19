@@ -19,6 +19,7 @@ const ROLE_MAP = {
     hr: 'HR',
     parent: 'Ota-ona',
     cashier: 'Kassir',
+    zavuch: "Zavuch (o'quv ishlari bo'yicha direktor o'rinbosari)",
 };
 
 const fmtDate = (d) => d ? new Date(d).toLocaleDateString('uz-UZ') : null;

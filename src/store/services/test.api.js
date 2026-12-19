@@ -26,3 +26,23 @@ export const finishPublicAttempt = (attemptId, answers, attemptToken) =>
         attempt_token: attemptToken,
         ...(answers?.length && { answers }),
     }));
+
+/* ── Testni Excel'dan yuklash (TZ 3) ── */
+const multipart = { headers: { 'Content-Type': 'multipart/form-data' } };
+// GET /test/import/template → test-shablon.xlsx (blob, fayl nomi Content-Disposition da)
+export const downloadTestTemplate = () => $api.get('/test/import/template', { responseType: 'blob' });
+// POST /test/import/preview (file) → { valid, questions_count, questions[], errors[] }
+export const previewTestImport = (file) => {
+    const form = new FormData();
+    form.append('file', file);
+    return requestData($api.post('/test/import/preview', form, multipart));
+};
+// POST /test/import (file, group_id, subject_id?, title, description?, duration_minutes?, is_active?) → { data: { id, code }, questions_count }
+export const importTestFromExcel = ({ file, ...fields }) => {
+    const form = new FormData();
+    form.append('file', file);
+    Object.entries(fields).forEach(([key, value]) => {
+        if (value !== undefined && value !== null && value !== '') form.append(key, String(value));
+    });
+    return requestData($api.post('/test/import', form, multipart));
+};

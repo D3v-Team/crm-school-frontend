@@ -1,14 +1,14 @@
 import { lazy } from 'react';
 import { ROLES } from '../permissions/roles';
 
-const { SUPER_ADMIN, ADMIN, TEACHER, HR, CASHIER, DEV } = ROLES;
+const { SUPER_ADMIN, ADMIN, ZAVUCH, TEACHER, HR, CASHIER, DEV } = ROLES;
 
 export const ROUTES = [
     // ── Dashboard ───────────────────────────────────────
     {
         path: '/dashboard',
         component: lazy(() => import('../../Components/Common/SA-Dashboard')),
-        roles: [SUPER_ADMIN, ADMIN, HR, CASHIER],
+        roles: [SUPER_ADMIN, ADMIN, ZAVUCH, HR, CASHIER],
     },
 
     // ── Developer Panel ───────────────────────────────────
@@ -22,19 +22,19 @@ export const ROUTES = [
     {
         path: '/sa/employees',
         component: lazy(() => import('../../Components/Common/SuperAdminPanel')),
-        roles: [SUPER_ADMIN],
+        roles: [SUPER_ADMIN, ADMIN],
     },
 
     // ── Xodimlar (login qilmaydigan: qorovul, oshpaz...) ──
     {
         path: '/staff',
         component: lazy(() => import('../../Components/Common/Staff')),
-        roles: [SUPER_ADMIN, ADMIN],
+        roles: [SUPER_ADMIN, ADMIN, ZAVUCH],
     },
     {
         path: '/staff/:id',
         component: lazy(() => import('../../Components/Common/Staff/StaffProfile')),
-        roles: [SUPER_ADMIN, ADMIN],
+        roles: [SUPER_ADMIN, ADMIN, ZAVUCH],
     },
 
     // ── Super Admin (eski) ───────────────────────────────
@@ -48,22 +48,22 @@ export const ROUTES = [
     {
         path: '/ad/teachers',
         component: lazy(() => import('../../Components/Common/Teacher')),
-        roles: [ADMIN],
+        roles: [ADMIN, ZAVUCH],
     },
     {
         path: '/ad/student',
         component: lazy(() => import('../../Components/Common/Student')),
-        roles: [ADMIN, SUPER_ADMIN],
+        roles: [ADMIN, SUPER_ADMIN, ZAVUCH],
     },
     {
         path: '/ad/subjects',
         component: lazy(() => import('../../Components/Common/Subject')),
-        roles: [ADMIN],
+        roles: [ADMIN, ZAVUCH],
     },
     {
         path: '/ad/groups',
         component: lazy(() => import('../../Components/Common/Groups')),
-        roles: [ADMIN, SUPER_ADMIN],
+        roles: [ADMIN, SUPER_ADMIN, ZAVUCH],
     },
     {
         path: '/parents',
@@ -82,6 +82,18 @@ export const ROUTES = [
         roles: [ADMIN, SUPER_ADMIN],
     },
 
+    // ── Zamena (dars almashtirish): zavuch, admin, super_admin ──
+    {
+        path: '/zavuch/day',
+        component: lazy(() => import('../../Components/Common/Substitution/DaySchedule')),
+        roles: [SUPER_ADMIN, ADMIN, ZAVUCH],
+    },
+    {
+        path: '/substitutions',
+        component: lazy(() => import('../../Components/Common/Substitution/SubstitutionList')),
+        roles: [SUPER_ADMIN, ADMIN, ZAVUCH],
+    },
+
     // ── Teacher Panel ────────────────────────────────────
     {
         path: '/teacher/dashboard',
@@ -91,6 +103,11 @@ export const ROUTES = [
     {
         path: '/teacher/groups',
         component: lazy(() => import('../../Components/Common/TeacherPanel/TeacherGroupsPage')),
+        roles: [TEACHER],
+    },
+    {
+        path: '/teacher/substitutions',
+        component: lazy(() => import('../../Components/Common/Substitution/MySubstitutions')),
         roles: [TEACHER],
     },
     {
@@ -111,7 +128,7 @@ export const ROUTES = [
     {
         path: '/tests',
         component: lazy(() => import('../../Components/Common/Tests/TestManager')),
-        roles: [SUPER_ADMIN, ADMIN, TEACHER],
+        roles: [SUPER_ADMIN, ADMIN, ZAVUCH, TEACHER],
     },
 
     // ── Parent Panel ─────────────────────────────────────
@@ -164,17 +181,17 @@ export const ROUTES = [
     {
         path: '/teacher/:id',
         component: lazy(() => import('../../Components/Common/TeacherProfile')),
-        roles: [ADMIN, TEACHER],
+        roles: [ADMIN, ZAVUCH, TEACHER],
     },
     {
         path: '/group/:id',
         component: lazy(() => import('../../Components/Common/GroupProfile')),
-        roles: [ADMIN, SUPER_ADMIN, TEACHER, CASHIER],
+        roles: [ADMIN, SUPER_ADMIN, ZAVUCH, TEACHER, CASHIER],
     },
     {
         path: '/student/:id',
         component: lazy(() => import('../../Components/Common/StudentProfile')),
-        roles: [ADMIN, SUPER_ADMIN, TEACHER, CASHIER],
+        roles: [ADMIN, SUPER_ADMIN, ZAVUCH, TEACHER, CASHIER],
     },
     {
         path: '/parent/:id',

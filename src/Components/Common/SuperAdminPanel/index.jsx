@@ -23,7 +23,11 @@ const ROLE_OPTIONS = [
     { value: 'teacher', label: "O'qituvchi" },
     { value: 'hr',      label: 'HR'         },
     { value: 'cashier', label: 'Kassir'     },
+    { value: 'zavuch',  label: "Zavuch (o'quv ishlari bo'yicha direktor o'rinbosari)" },
 ];
+/* Admin admin va super_admin ni boshqara olmaydi (backend: ensureAdminCanManageRole) */
+const roleOptionsFor = (viewerRole) => viewerRole === 'super_admin' ? ROLE_OPTIONS : ROLE_OPTIONS.filter(r => r.value !== 'admin');
+const canManageRow = (viewerRole, rowRole) => viewerRole === 'super_admin' || !['admin', 'super_admin'].includes(rowRole);
 const ROLE_FILTER = [
     { value: '', label: 'Barcha rollar' },
     ...ROLE_OPTIONS,
@@ -33,6 +37,7 @@ const ROLE_BADGE = {
     teacher:     { label: "O'qituvchi",  bg: 'var(--success-soft)',  color: 'var(--success)'  },
     hr:          { label: 'HR',          bg: 'var(--warning-soft)',  color: 'var(--warning)'  },
     cashier:     { label: 'Kassir',      bg: '#f0fdf4',              color: '#16a34a'          },
+    zavuch:      { label: 'Zavuch',      bg: 'rgba(14,165,233,0.12)', color: '#0ea5e9'         },
     super_admin: { label: 'Super Admin', bg: '#fdf4ff',              color: '#9333ea'          },
 };
 
@@ -40,7 +45,7 @@ const ROLE_BADGE = {
 const HIDDEN_ROLES = ['super_admin', 'dev', 'parent'];
 
 // API ga yuborilishi kerak bo'lgan rollar (parent va boshqalar chiqariladi)
-const ALLOWED_ROLES = ['admin', 'teacher', 'hr', 'cashier'];
+const ALLOWED_ROLES = ['admin', 'zavuch', 'teacher', 'hr', 'cashier'];
 
 // Rol bo'yicha statistika badges — har bir rol uchun rang
 const STAT_BADGES = {
@@ -53,13 +58,13 @@ const STAT_BADGES = {
 const sel = { width: '100%', padding: '9px 12px', background: 'var(--input-bg)', border: '1.5px solid var(--input-border)', borderRadius: 9, color: 'var(--input-text)', fontSize: '0.82rem', outline: 'none', cursor: 'pointer' };
 
 /* ─── Create / Edit form ─── */
-function UserFormModal({ user, onClose, onSaved }) {
+function UserFormModal({ user, onClose, onSaved, roleOptions = ROLE_OPTIONS }) {
     const isEdit = !!user;
     const [form, setForm] = useState({
         full_name: user?.full_name || '',
         username:  user?.username  || '',
         phone:     user?.phone     || '',
-        role:      user?.role      || 'admin',
+        role:      user?.role      || roleOptions[0]?.value || 'teacher',
         password:  '',
     });
     const [errors, setErrors] = useState({});
@@ -125,7 +130,7 @@ function UserFormModal({ user, onClose, onSaved }) {
                     <div>
                         <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 500, display: 'block', marginBottom: 4 }}>Rol *</label>
                         <select value={form.role} onChange={e => setForm(p => ({ ...p, role: e.target.value }))} style={sel}>
-                            {ROLE_OPTIONS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
+                            {roleOptions.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
                         </select>
                     </div>
                 </div>
@@ -376,9 +381,13 @@ export default function SuperAdminPanel() {
                                             </td>
                                             <td>
                                                 <div style={{ display: 'flex', gap: 5 }}>
-                                                    <button className="action-btn action-btn-primary" onClick={() => setEditUser(u)} title="Tahrirlash"><Pencil size={13} /></button>
-                                                    <button className="action-btn action-btn-ghost" onClick={() => setResetPwUser(u)} title="Parolni yangilash"><KeyRound size={13} /></button>
-                                                    <button className="action-btn action-btn-danger" onClick={() => setDeleteUser(u)} title="O'chirish"><Trash2 size={13} /></button>
+                                                    {canManageRow(authRole, u.role) ? (
+                                                        <>
+                                                            <button className="action-btn action-btn-primary" onClick={() => setEditUser(u)} title="Tahrirlash"><Pencil size={13} /></button>
+                                                            <button className="action-btn action-btn-ghost" onClick={() => setResetPwUser(u)} title="Parolni yangilash"><KeyRound size={13} /></button>
+                                                            <button className="action-btn action-btn-danger" onClick={() => setDeleteUser(u)} title="O'chirish"><Trash2 size={13} /></button>
+                                                        </>
+                                                    ) : <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>—</span>}
                                                 </div>
                                             </td>
                                         </tr>
@@ -411,8 +420,8 @@ export default function SuperAdminPanel() {
                 </>
             )}
 
-            {addOpen     && <UserFormModal onClose={() => setAddOpen(false)} onSaved={saved} />}
-            {editUser    && <UserFormModal user={editUser} onClose={() => setEditUser(null)} onSaved={saved} />}
+            {addOpen     && <UserFormModal roleOptions={roleOptionsFor(authRole)} onClose={() => setAddOpen(false)} onSaved={saved} />}
+            {editUser    && <UserFormModal roleOptions={roleOptionsFor(authRole)} user={editUser} onClose={() => setEditUser(null)} onSaved={saved} />}
             {deleteUser  && <DeleteUserModal user={deleteUser} onClose={() => setDeleteUser(null)} onSaved={saved} />}
             {resetPwUser && <ResetPasswordModal user={resetPwUser} onClose={() => setResetPwUser(null)} />}
         </div>

@@ -8,6 +8,7 @@ import { addBulkError, addBulkSuccess, createBulkReport, showBulkReport } from '
 import { Check, X, Clock, Save, BookOpen, Info, CalendarOff, ChevronDown, ChevronUp, CheckCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Alert } from '../../../Other/UI/Alert/Alert';
 import { ownLessonsByDate } from '../../../../utils/teacherLessons';
+import LessonFlag from '../../Substitution/LessonFlag';
 import Loading from '../../../Other/UI/Loadings/Loading';
 import Modal from '../../../Other/UI/Modal/Modal';
 
@@ -242,6 +243,7 @@ function TeacherTodayLayout({
                             <div className="teacher-attendance-subject-title" style={{display:'flex',alignItems:'center',gap:8,minWidth:0}}>
                                 <BookOpen size={15} style={{color:'var(--accent)',flexShrink:0}}/>
                                 <span className="teacher-attendance-subject-name" style={{fontWeight:700,fontSize:'0.88rem',color:'var(--accent)'}}>{subjectLabel}</span>
+                                <LessonFlag lesson={sb}/>
                                 {lessonLabel && (
                                     <span style={{fontSize:'0.72rem',color:'var(--text-muted)',fontWeight:500,
                                         padding:'2px 8px',borderRadius:6,background:'var(--card-bg)',
@@ -742,6 +744,7 @@ export default function AttendanceTab({
             group_schedule_id:sb.group_schedule_id, subject_name:sb.subject_name,
             lesson_number:sb.lesson_number, start_time:sb.start_time, end_time:sb.end_time, subject_id:sb.subject_id,
             teacher_id:sb.teacher_id,
+            substitute_teacher_id:sb.substitute_teacher_id, substitute_teacher_name:sb.substitute_teacher_name, lesson_cancelled:sb.lesson_cancelled,
         })); }); });
         if (!m[todayStr]?.length) {
             const todaySchedules = scheduleRecordsProp.filter(s => String(s.day_of_week || '').toLowerCase() === dayNameOf(todayStr));
@@ -1095,6 +1098,7 @@ export default function AttendanceTab({
                                                                 <div className="group-profile-subject-name" style={{fontSize:'0.68rem',fontWeight:600,color:'var(--text-primary)',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>
                                                                     {sb.subject_name}{multi?` #${sb.lesson_number}`:''}
                                                                 </div>
+                                                                <LessonFlag lesson={sb}/>
                                                                 <div className="group-profile-attendance-actions" style={{display:'flex',alignItems:'center',gap:5}}>
                                                                     {['present','absent','late'].map(v=>(
                                                                         <StatusBtn key={v} value={v} current={curStatus} compact={compact}
@@ -1171,6 +1175,7 @@ export default function AttendanceTab({
                                                 {sb.subject_name || 'Dars'}{multi&&sb.lesson_number?` #${sb.lesson_number}`:''}
                                                 {sb.start_time && <span>{fmtTime(sb.start_time)}–{fmtTime(sb.end_time)}</span>}
                                             </div>
+                                            <LessonFlag lesson={sb}/>
                                             <div className="att-mobile-actions">
                                                 {['present','absent','late'].map(v=>(
                                                     <StatusBtn key={v} big value={v} current={curStatus}

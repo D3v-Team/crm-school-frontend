@@ -3,10 +3,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Cookies from 'js-cookie';
 import { useSelector } from 'react-redux';
 import { QRCodeSVG } from 'qrcode.react';
+import ExcelImport from './ExcelImport';
 import {
     ArrowLeft, Check, ChevronLeft, ChevronRight, ClipboardCheck, Clock3,
     Copy, Eye, Link, LoaderCircle, Pencil, Plus, RefreshCw, RotateCcw,
-    Trash2, X,
+    Trash2, X, FileSpreadsheet,
 } from 'lucide-react';
 import {
     createTest, deleteTest, deleteTestAttempt, getTest, getTestAttempt,
@@ -509,7 +510,22 @@ export default function TestManager() {
     return (
         <div className="tests-page">
             {notice && <div className={`tests-toast tests-toast-${notice.type}`} role="status">{notice.text}<button type="button" onClick={() => setNotice(null)} aria-label="Yopish"><X size={14} /></button></div>}
-            {view === 'form' ? (
+            {view === 'import' ? (
+                <ExcelImport
+                    groups={groups}
+                    subjects={subjects}
+                    onCancel={() => setView('list')}
+                    onCreated={async (code) => {
+                        // Yaratilgan test kodi "Test yaratildi!" kartasida katta ko'rinadi
+                        setCreatedCode(code);
+                        setEditingTest(null);
+                        setView('form');
+                        setPage(1);
+                        setNotice({ type: 'success', text: 'Test muvaffaqiyatli yaratildi' });
+                        await loadList(1, filters);
+                    }}
+                />
+            ) : view === 'form' ? (
                 <>
                     <div className="tests-page-heading">
                         <button className="tests-back-button" type="button" onClick={() => { setView('list'); setCreatedCode(''); }}><ArrowLeft size={17} /> Testlar</button>
@@ -584,7 +600,10 @@ export default function TestManager() {
                 <>
                     <div className="tests-page-heading tests-list-heading">
                         <div className="tests-title-wrap"><span className="tests-title-icon"><ClipboardCheck size={21} /></span><div><h1>Testlar</h1><p>O‘quvchilar uchun bilim sinovlarini boshqaring</p></div></div>
-                        <button className="tests-button tests-button-primary" type="button" onClick={startCreate}><Plus size={17} /> Test yaratish</button>
+                        <div className="tests-heading-actions">
+                            <button className="tests-button tests-button-secondary" type="button" onClick={() => { setCreatedCode(''); setView('import'); }}><FileSpreadsheet size={17} /> Excel&apos;dan yuklash</button>
+                            <button className="tests-button tests-button-primary" type="button" onClick={startCreate}><Plus size={17} /> Test yaratish</button>
+                        </div>
                     </div>
                     <div className="tests-filters">
                         <label><span>Guruh</span><select value={filters.group_id} onChange={(event) => { setPage(1); setFilters((current) => ({ ...current, group_id: event.target.value })); }}><option value="">Barcha guruhlar</option>{groups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}</select></label>

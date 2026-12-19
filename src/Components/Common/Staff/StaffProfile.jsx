@@ -1,4 +1,5 @@
 import { Fragment, useState } from "react";
+import { useCan } from '../../../app/permissions/roles';
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ChevronDown, ChevronUp, Hand, LogIn, LogOut, Phone, UserCog } from "lucide-react";
 import Loading from "../../Other/UI/Loadings/Loading";
@@ -36,6 +37,7 @@ const summarize = (entries) => {
 };
 
 export default function StaffProfile() {
+    const canFace = useCan('faceId');
     const { id } = useParams();
     const navigate = useNavigate();
     const [page, setPage] = useState(1);
@@ -99,7 +101,7 @@ export default function StaffProfile() {
                     </div>
                 </div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    <UserFaceActions userId={id} userName={staff?.full_name || "—"} hasFace={hasFace} targetRole={staff?.role} />
+                    {canFace && <UserFaceActions userId={id} userName={staff?.full_name || "—"} hasFace={hasFace} targetRole={staff?.role} />}
                     <button className="btn-create" onClick={() => setMarkOpen(true)} title="Qurilma ishlamagan kun uchun">
                         <Hand size={14} /> Qo&apos;lda belgilash
                     </button>

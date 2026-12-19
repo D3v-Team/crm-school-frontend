@@ -27,6 +27,7 @@ export default function Header({ active, sidebarOpen, sidebarW = 260, isMobile =
         role === 'parent'      ? 'Ota-ona'     :
         role === 'hr'          ? 'HR'          :
         role === 'cashier'     ? 'Kassir'      :
+        role === 'zavuch'      ? 'Zavuch'      :
         role === 'dev'         ? 'Developer'   :
         role ? role : 'Foydalanuvchi';
 

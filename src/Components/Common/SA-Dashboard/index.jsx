@@ -223,10 +223,11 @@ export default function Dashboard() {
 
     const navigate    = useNavigate();
     const authRole    = useSelector(s => s.auth.role);
-    const { data: staffRolesData } = useGetStaffRolesQuery(undefined, { skip: authRole !== 'super_admin' && authRole !== 'admin' });
+    const { data: staffRolesData } = useGetStaffRolesQuery(undefined, { skip: !['super_admin', 'admin', 'zavuch'].includes(authRole) });
     const rawPayment  = useSelector(s => s.auth.is_payment);
     // super_admin va cashier uchun to'lov statistikasi har doim ko'rsatiladi
-    const is_payment  = authRole === 'super_admin' || authRole === 'cashier' ? true : rawPayment;
+    // Zavuchga to'lov ma'lumotlari ko'rsatilmaydi (TZ)
+    const is_payment  = authRole === 'zavuch' ? false : authRole === 'super_admin' || authRole === 'cashier' ? true : rawPayment;
 
     /* ── derived payment data ── */
     const yearlyData = (pay?.yearly_chart || []).map(d => ({
@@ -262,7 +263,7 @@ export default function Dashboard() {
     ];
     const totalUsers = employeeRoles.reduce((total, role) => total + (userCounts[role.key] || 0), 0);
     /* Tizimga kirmaydigan xodimlar (qorovul, oshpaz...) — TZ 1.8 */
-    const canSeeStaff = authRole === 'super_admin' || authRole === 'admin';
+    const canSeeStaff = ['super_admin', 'admin', 'zavuch'].includes(authRole);
     const staffTotal  = userCounts.staff ?? 0;
     const staffByRole = Object.entries(userCounts.staff_by_role || {}).filter(([, count]) => count > 0);
     const staffRoleLabel = (value) => (staffRolesData?.data || []).find((r) => r.value === value)?.label || value;

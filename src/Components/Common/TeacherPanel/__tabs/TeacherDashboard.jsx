@@ -4,6 +4,8 @@ import { useLazyGetTeacherQuery } from '../../../../store/services/statistic.api
 import { useLazyGetGroupsQuery } from '../../../../store/services/group.api';
 import { useLazyGetGradesQuery } from '../../../../store/services/grades.api';
 import { useLazyGetGroupScheduleByTeacherQuery } from '../../../../store/services/group-schedule.api';
+import { useGetSubstitutionsQuery } from '../../../../store/services/substitution.api';
+import { todayISO } from '../../Substitution/shared';
 import {
     Layers, BookOpen, Users, CalendarDays,
     Star, CheckCircle, TrendingUp, ClipboardCheck, ChevronRight,
@@ -99,6 +101,7 @@ function TodayLessonCard({ lesson, state }) {
                 <span className="teacher-lesson-badge" style={{ color: meta.color, background: meta.bg }}>{meta.label}</span>
                 <div className="teacher-lesson-group">{lesson.group?.name || '—'}</div>
                 <div className="teacher-lesson-subject"><BookOpen size={11} /> {lesson.subject?.name || 'Fan belgilanmagan'}</div>
+                {lesson.subNote && <div className={`sub-lesson-flag ${lesson.subCancelled ? 'is-cancel' : 'is-sub'}`} style={{ marginTop: 4 }}>{lesson.subNote}</div>}
             </div>
             <span className="teacher-lesson-cta"><ClipboardCheck size={16} /> <span>Yo&apos;qlama va baho</span><ChevronRight size={16} /></span>
         </NavLink>
@@ -136,9 +139,29 @@ export default function TeacherDashboard({ teacherId }) {
 
     /* today schedule */
     const allSchedule = getRecords(scheduleData);
-    const todaySchedule = allSchedule
+    const ownToday = allSchedule
         .filter(s => String(s.day_of_week || '').toLowerCase() === todayKey && !s.archived_at)
         .sort((a,b) => toMins(a.start_time) - toMins(b.start_time));
+
+    /* Bugungi zamenalar: o'rniga kiradigan darslar ro'yxatga qo'shiladi, o'z darsi almashtirilgan bo'lsa belgi */
+    const today = todayISO();
+    const { data: subsData } = useGetSubstitutionsQuery({ date_from: today, date_to: today }, { skip: !teacherId });
+    const todaySubs = subsData?.data?.records || [];
+    const subByLesson = new Map(todaySubs.map((sub) => [String(sub.lesson?.group_schedule_id), sub]));
+    const todaySchedule = [
+        ...ownToday.map((lesson) => {
+            const sub = subByLesson.get(String(lesson.id));
+            if (!sub || String(sub.substitute_teacher?.id) === String(teacherId)) return lesson;
+            return { ...lesson, subCancelled: sub.status === 'cancelled', subNote: sub.status === 'cancelled' ? "Dars o'tilmaydi" : `Darsingizga ${sub.substitute_teacher?.full_name || "o'rinbosar"} kiradi` };
+        }),
+        ...todaySubs
+            .filter((sub) => String(sub.substitute_teacher?.id) === String(teacherId) && sub.status === 'substituted')
+            .map((sub) => ({
+                id: sub.lesson?.group_schedule_id, start_time: sub.lesson?.start_time, end_time: sub.lesson?.end_time,
+                group: sub.lesson?.group, subject: sub.lesson?.subject, archived_at: null,
+                subNote: `Zamena: ${sub.original_teacher?.full_name || ''} o'rniga`,
+            })),
+    ].sort((a, b) => toMins(a.start_time) - toMins(b.start_time));
 
     /* Dars holati: hozir / keyingi / tugagan / kutilmoqda */
     const nowMins = now.getHours() * 60 + now.getMinutes();

@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
+import { can } from '../../../app/permissions/roles';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useGetGroupByIdQuery } from '../../../store/services/group.api';
@@ -276,7 +277,7 @@ export default function GroupProfile() {
                 {tab === 'students' && (
                     isCashier
                         ? <GroupDebtorsTab students={students} />
-                        : <><GroupStudentsTab groupId={id} />{!isTeacher && <div style={{ marginTop: 24 }}><GroupDebtorsTab students={students} /></div>}</>
+                        : <><GroupStudentsTab groupId={id} />{can(role, 'payments') && <div style={{ marginTop: 24 }}><GroupDebtorsTab students={students} /></div>}</>
                 )}
                 {tab === 'schedule'              && <ScheduleTab groupId={id} />}
                 {tab === 'attendance' && !merged  && <AttendanceTab groupId={id} students={students} merged={false} groupSubjects={groupSubjects} teacherSubjectId={teacherSubjectId} scheduleRecords={Array.isArray(scheduleRecords) ? scheduleRecords : []} />}

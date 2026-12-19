@@ -1768,3 +1768,32 @@
 .dark .student-section-heading {
     color: #929caf;
 }
+
+/* ── Excel'dan yuklash ── */
+.tests-heading-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.tests-import { display: flex; flex-direction: column; gap: 14px; }
+.tests-import-step { display: flex; gap: 16px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--card-border); background: var(--card-bg); }
+.tests-import-step.is-disabled { opacity: 0.55; }
+.tests-import-num { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: var(--accent); }
+.tests-import-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.tests-import-body h2 { margin: 4px 0 0; font-size: 1.02rem; font-weight: 800; color: var(--text-primary); }
+.tests-import-body > p { margin: 0; font-size: 0.86rem; color: var(--text-secondary); }
+.tests-import-body > .tests-button { align-self: flex-start; }
+.tests-import-drop { display: flex; align-items: center; gap: 12px; padding: 18px; border-radius: 14px; border: 2px dashed var(--card-border); background: var(--input-bg); color: var(--text-primary); font-weight: 700; cursor: pointer; text-align: left; }
+.tests-import-drop:hover { border-color: var(--accent); }
+.tests-import-drop small { margin-left: auto; display: inline-flex; gap: 4px; align-items: center; color: var(--accent); font-weight: 600; }
+.tests-import-errors { border: 1px solid var(--danger); background: var(--danger-soft); color: var(--danger); border-radius: 12px; padding: 12px 14px; font-size: 0.86rem; }
+.tests-import-errors strong { display: flex; align-items: center; gap: 6px; }
+.tests-import-errors ul { margin: 8px 0 0; padding-left: 20px; }
+.tests-import-ok { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--success); }
+.tests-import-preview ol { margin: 10px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; max-height: 420px; overflow-y: auto; }
+.tests-import-preview li p { margin: 0 0 6px; color: var(--text-primary); font-weight: 600; }
+.tests-import-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.tests-import-options span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9px; border: 1px solid var(--card-border); background: var(--input-bg); font-size: 0.82rem; color: var(--text-secondary); }
+.tests-import-options span.is-correct { border-color: var(--success); background: var(--success-soft); color: var(--success); font-weight: 700; }
+.tests-import-check { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--text-primary); }
+.tests-import-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 767px) {
+  .tests-import-step { padding: 14px; gap: 12px; }
+  .tests-import-num { width: 30px; height: 30px; }
+}

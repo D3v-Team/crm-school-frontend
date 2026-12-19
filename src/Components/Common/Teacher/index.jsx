@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { can } from '../../../app/permissions/roles';
 import { useLazyGetUsersQuery, useResetPasswordMutation } from "../../../store/services/user.api";
 import Create from "./__components/Create";
 import Edit from "./__components/Edit";
@@ -99,7 +100,7 @@ export default function Teacher() {
                         <button className="toolbar-clear-btn" onClick={handleClear}><X size={14}/></button>
                     )}
                 </div>
-                <Create/>
+                {can(authRole, 'manageUsers') && <Create/>}
             </div>
 
             {isLoading && <Loading />}
@@ -159,8 +160,8 @@ export default function Teacher() {
                                                     <button className="action-btn action-btn-ghost" onClick={() => setResetPwUser(u)} title="Parolni yangilash">
                                                         <KeyRound size={14}/>
                                                     </button>
-                                                    <Edit user={u} />
-                                                    <Delete user={u} />
+                                                    {can(authRole, 'manageUsers') && <Edit user={u} />}
+                                                    {can(authRole, 'manageUsers') && <Delete user={u} />}
                                                 </div>
                                             </td>
                                         </tr>

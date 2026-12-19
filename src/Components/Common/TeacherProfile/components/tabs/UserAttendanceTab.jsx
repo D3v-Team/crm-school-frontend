@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
+import { can } from '../../../../../app/permissions/roles';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useLazyGetUserAttendancePageQuery, useCreateUserAttendanceMutation } from '../../../../../store/services/user-attendance.api';
@@ -162,7 +163,8 @@ export default function UserAttendanceTab({ user, userId: userIdProp }) {
     const { id } = useParams();
     const userId = userIdProp || id || user?.id;
     const authRole = useSelector((state) => state.auth?.role);
-    const isAdmin = authRole === 'admin' || authRole === 'super_admin';
+    // Excel va qo'lda belgilash: admin, super_admin va zavuch
+    const isAdmin = can(authRole, 'attendanceAdmin');
     const [markOpen, setMarkOpen] = useState(false);
     const [createAttendance, { isLoading: marking }] = useCreateUserAttendanceMutation();
 

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { can } from '../../../app/permissions/roles';
 import { useLazyGetStudentsQuery } from "../../../store/services/student.api";
 import { useGetGroupsQuery } from "../../../store/services/group.api";
 import { useGetUsersQuery } from "../../../store/services/user.api";
@@ -22,6 +23,9 @@ export default function Student() {
     const roleFromStore = useAppSelector(s => s.auth?.role);
     const role = roleFromStore || Cookies.get('role');
     const isTeacher = role === 'teacher';
+    // Zavuch ro'yxatni ko'radi va guruhga biriktiradi, lekin o'quvchini yaratmaydi/tahrirlamaydi
+    const canManageStudents = can(role, 'manageStudents');
+    const canAssignGroup = can(role, 'assignStudentGroup');
 
     const [page, setPage] = useState(1);
     const [limit] = useState(30);
@@ -110,7 +114,7 @@ export default function Student() {
                         </select>
                     </>
                 )}
-                {!isTeacher && <Create/>}
+                {canManageStudents && <Create/>}
             </div>
 
             {isLoading && <Loading />}
@@ -184,11 +188,11 @@ export default function Student() {
                                                             <Eye size={14} />
                                                         </button>
                                                     </NavLink>
-                                                    {!isTeacher && s.is_active && <AddGroup onAdd={() => fetchStudents(page)} studentID={s.id} assignedGroups={s.groups || []} />}
-                                                    {!isTeacher && <Edit student={s} />}
+                                                    {canAssignGroup && s.is_active && <AddGroup onAdd={() => fetchStudents(page)} studentID={s.id} assignedGroups={s.groups || []} />}
+                                                    {canManageStudents && <Edit student={s} />}
                                                     {/* O'chirish = arxivlash (backend o'quvchini o'chirmaydi), shuning uchun bitta tugma:
                                                         faol — Arxivlash, arxivdagi — Arxivdan qaytarish */}
-                                                    {!isTeacher && <ArchiveStudent student={s} />}
+                                                    {canManageStudents && <ArchiveStudent student={s} />}
                                                 </div>
                                             </td>
                                         </tr>

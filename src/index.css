@@ -2128,3 +2128,48 @@ html, body {
 .dash-detail-grid > * {
   min-width: 0;
 }
+
+/* =========================================================
+   ZAMENA (dars almashtirish)
+   ========================================================= */
+.sub-date-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.sub-date-bar > button:not(.btn-cancel) { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text-primary); cursor: pointer; }
+.sub-date-bar input { width: 170px; padding-left: 12px !important; }
+.sub-date-label { font-weight: 700; color: var(--text-primary); font-size: 0.92rem; }
+.sub-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.sub-kpi { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--card-bg); border: 1.5px solid; min-width: 0; }
+.sub-kpi-icon { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; }
+.sub-kpi strong { display: block; font-size: 1.5rem; font-weight: 800; color: var(--text-primary); line-height: 1; }
+.sub-kpi span { font-size: 0.74rem; color: var(--text-muted); }
+.sub-group > header { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
+.sub-group > header span { font-weight: 500; font-size: 0.75rem; color: var(--text-muted); }
+.sub-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--text-muted); font-size: 0.86rem; padding: 22px 0; }
+.sub-lesson-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--input-bg); flex-wrap: wrap; }
+.sub-lesson-time { width: 56px; text-align: center; font-weight: 800; color: var(--text-primary); }
+.sub-lesson-time small { display: block; font-weight: 500; color: var(--text-muted); font-size: 0.7rem; }
+.sub-candidates { display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow-y: auto; }
+.sub-candidate { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--card-border); background: var(--input-bg); cursor: pointer; }
+.sub-candidate.is-selected { border-color: var(--accent); background: var(--accent-soft); }
+.sub-candidate input { accent-color: var(--accent); width: 18px; height: 18px; }
+.sub-candidate-main { flex: 1; min-width: 140px; display: flex; flex-direction: column; }
+.sub-candidate-main strong { color: var(--text-primary); font-size: 0.88rem; }
+.sub-candidate-main small { color: var(--text-muted); font-size: 0.72rem; display: inline-flex; align-items: center; gap: 4px; }
+.sub-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; background: var(--card-bg); color: var(--text-secondary); border: 1px solid var(--card-border); white-space: nowrap; }
+.sub-tag.is-subject { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+.sub-my-card { padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--card-border); background: var(--card-bg); display: flex; flex-direction: column; gap: 8px; }
+.sub-my-card.is-sub { border-color: var(--success); }
+.sub-my-card.is-cancel { border-color: var(--danger); }
+.sub-my-card p { margin: 0; color: var(--text-primary); font-size: 0.9rem; display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+.sub-my-card p svg { flex-shrink: 0; margin-top: 3px; color: var(--accent); }
+.sub-my-date { font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+.sub-my-btn { align-self: flex-start; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.sub-my-note { font-size: 0.75rem; color: var(--text-muted); }
+.sub-lesson-flag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 99px; font-size: 0.64rem; font-weight: 700; white-space: nowrap; }
+.sub-lesson-flag.is-sub { background: var(--success-soft); color: var(--success); }
+.sub-lesson-flag.is-cancel { background: var(--danger-soft); color: var(--danger); }
+@media (max-width: 767px) {
+  .sub-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sub-kpi { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; }
+  .sub-absent-form { grid-template-columns: minmax(0, 1fr) !important; }
+  .sub-date-bar input { flex: 1; width: auto; }
+}
