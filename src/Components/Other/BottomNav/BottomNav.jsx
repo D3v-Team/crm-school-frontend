@@ -9,6 +9,7 @@ const PRIMARY_PATHS = {
     admin:       ['/dashboard', '/ad/student', '/ad/groups', '/ad/teachers'],
     super_admin: ['/dashboard', '/ad/student', '/ad/groups', '/payments'],
     cashier:     ['/dashboard', '/cashier/students', '/payments', '/cashier/expenses'],
+    zavuch:      ['/zavuch/day', '/substitutions', '/ad/groups', '/dashboard'],
     parent:      ['/parent/dashboard', '/parent/attendance', '/parent/grades'],
 };
 
@@ -18,6 +19,8 @@ const SHORT_LABELS = {
     '/teacher/groups': 'Guruhlar',
     '/teacher/schedule': 'Jadval',
     '/teacher/topics': 'Mavzular',
+    '/zavuch/day': 'Bugun',
+    '/substitutions': 'Zamena',
     '/dashboard': 'Panel',
     '/ad/student': "O'quvchilar",
     '/ad/groups': 'Guruhlar',

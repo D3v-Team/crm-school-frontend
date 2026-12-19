@@ -40,5 +40,6 @@ export const persistExistingAuthCookies = () => {
 export const homePathFor = (role) => ({
     dev: '/dev/panel',
     teacher: '/teacher/dashboard',
+    zavuch: '/zavuch/day',
     parent: '/parent/dashboard',
 }[role] || '/dashboard');

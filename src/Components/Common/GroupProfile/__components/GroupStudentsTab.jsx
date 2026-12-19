@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useState } from "react";
+import { can } from "../../../../app/permissions/roles";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { groupApi, useAddStudentToGroupMutation, useGetGroupStudentsQuery, useRemoveStudentFromGroupMutation } from "../../../../store/services/group.api";
@@ -17,7 +18,7 @@ const joinedDate = (date) => date ? new Date(date).toLocaleDateString("uz-UZ") :
 export default function GroupStudentsTab({ groupId }) {
     const dispatch = useDispatch();
     const role = useSelector((state) => state.auth?.role);
-    const canManage = role === "admin" || role === "super_admin";
+    const canManage = can(role, "manageGroups");
     const { data, isLoading, error } = useGetGroupStudentsQuery(groupId, { skip: !groupId });
     const [addStudent, { isLoading: isAdding }] = useAddStudentToGroupMutation();
     const [removeStudent, { isLoading: isRemoving }] = useRemoveStudentFromGroupMutation();

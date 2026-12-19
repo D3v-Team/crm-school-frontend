@@ -3,9 +3,10 @@ import {
     Users, LayoutDashboard, Book, Layers,
     CreditCard, UserCheck, MessageSquare, CalendarDays,
     BookOpen, Building2, TrendingDown, ClipboardCheck, UserCog,
+    CalendarClock, Repeat,
 } from 'lucide-react';
 
-const { DEV, SUPER_ADMIN, ADMIN, TEACHER, HR, CASHIER } = ROLES;
+const { DEV, SUPER_ADMIN, ADMIN, ZAVUCH, TEACHER, HR, CASHIER } = ROLES;
 
 export const SIDEBAR_CONFIG = [
     // ── Developer ────────────────────────────────────────
@@ -17,11 +18,24 @@ export const SIDEBAR_CONFIG = [
     },
 
     // ── Dashboard (Admin, HR, Cashier) ───────────────────
+    // ── Zavuch / admin: kunlik jadval va zamena ─────────
+    {
+        label: 'Kunlik jadval',
+        path: '/zavuch/day',
+        icon: CalendarClock,
+        roles: [ZAVUCH, ADMIN, SUPER_ADMIN],
+    },
+    {
+        label: 'Zamenalar',
+        path: '/substitutions',
+        icon: Repeat,
+        roles: [ZAVUCH, ADMIN, SUPER_ADMIN],
+    },
     {
         label: 'Boshqaruv paneli',
         path: '/dashboard',
         icon: LayoutDashboard,
-        roles: [SUPER_ADMIN, ADMIN, HR, CASHIER],
+        roles: [SUPER_ADMIN, ADMIN, ZAVUCH, HR, CASHIER],
     },
 
     // ── Super Admin ──────────────────────────────────────
@@ -29,14 +43,14 @@ export const SIDEBAR_CONFIG = [
         label: 'Foydalanuvchilar',
         path: '/sa/employees',
         icon: Users,
-        roles: [SUPER_ADMIN],
+        roles: [SUPER_ADMIN, ADMIN],
     },
     // Tizimga kirmaydigan xodimlar: qorovul, farrosh, oshpaz...
     {
         label: 'Xodimlar',
         path: '/staff',
         icon: UserCog,
-        roles: [SUPER_ADMIN, ADMIN],
+        roles: [SUPER_ADMIN, ADMIN, ZAVUCH],
         childPaths: ['/staff/'],
     },
 
@@ -45,14 +59,14 @@ export const SIDEBAR_CONFIG = [
         label: 'Ustozlar',
         path: '/ad/teachers',
         icon: Users,
-        roles: [ADMIN],
+        roles: [ADMIN, ZAVUCH],
         childPaths: ['/teacher/'],
     },
     {
         label: "O'quvchilar",
         path: '/ad/student',
         icon: Users,
-        roles: [ADMIN, SUPER_ADMIN],
+        roles: [ADMIN, SUPER_ADMIN, ZAVUCH],
         childPaths: ['/student/'],
     },
     {
@@ -66,20 +80,20 @@ export const SIDEBAR_CONFIG = [
         label: 'Fanlar',
         path: '/ad/subjects',
         icon: Book,
-        roles: [ADMIN],
+        roles: [ADMIN, ZAVUCH],
     },
     {
         label: 'Guruhlar',
         path: '/ad/groups',
         icon: Layers,
-        roles: [ADMIN, SUPER_ADMIN],
+        roles: [ADMIN, SUPER_ADMIN, ZAVUCH],
         childPaths: ['/group/'],
     },
     {
         label: 'Testlar',
         path: '/tests',
         icon: ClipboardCheck,
-        roles: [ADMIN, SUPER_ADMIN],
+        roles: [ADMIN, SUPER_ADMIN, ZAVUCH],
     },
     {
         label: "To'lovlar tarixi",
@@ -136,6 +150,12 @@ export const SIDEBAR_CONFIG = [
         roles: [TEACHER],
     },
   
+    {
+        label: 'Mening zamenalarim',
+        path: '/teacher/substitutions',
+        icon: Repeat,
+        roles: [TEACHER],
+    },
     {
         label: 'Dars jadvali',
         path: '/teacher/schedule',

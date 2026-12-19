@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useCan } from '../../../app/permissions/roles';
 import { useNavigate } from "react-router-dom";
 import { CalendarDays, Download, Pencil, Plus, RefreshCw, Search, Trash2, UserCog, X } from "lucide-react";
 import Loading from "../../Other/UI/Loadings/Loading";
@@ -17,6 +18,9 @@ const LIMIT = 30; // backend eng kami 30 qaytaradi (TZ 1.3)
  */
 export default function Staff() {
     const navigate = useNavigate();
+    // Zavuch xodimlar ro'yxati va davomatini ko'radi, lekin yaratmaydi/tahrirlamaydi, Face ID yo'q
+    const canManage = useCan('manageUsers');
+    const canFace = useCan('faceId');
     const [page, setPage] = useState(1);
     const [searchInput, setSearchInput] = useState("");
     const [search, setSearch] = useState("");
@@ -60,9 +64,9 @@ export default function Staff() {
                     Xodimlar
                 </div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    <button className="btn-create" onClick={() => setFormStaff({})}>
+                    {canManage && <button className="btn-create" onClick={() => setFormStaff({})}>
                         <Plus size={15} /> Xodim qo&apos;shish
-                    </button>
+                    </button>}
                     <button className="btn-refresh" onClick={() => setExcelOpen(true)} title="Barcha xodimlar davomati (Excel)">
                         <Download size={15} />
                     </button>
@@ -129,13 +133,13 @@ export default function Staff() {
                                                 <button className="action-btn action-btn-ghost" title="Davomat" onClick={() => navigate(`/staff/${staff.id}`)}>
                                                     <CalendarDays size={13} />
                                                 </button>
-                                                <UserFaceActions compact userId={staff.id} userName={staff.full_name} hasFace={staff.has_face_id} targetRole={staff.role} />
-                                                <button className="action-btn action-btn-primary" title="Tahrirlash" onClick={() => setFormStaff(staff)}>
+                                                {canFace && <UserFaceActions compact userId={staff.id} userName={staff.full_name} hasFace={staff.has_face_id} targetRole={staff.role} />}
+                                                {canManage && <button className="action-btn action-btn-primary" title="Tahrirlash" onClick={() => setFormStaff(staff)}>
                                                     <Pencil size={13} />
-                                                </button>
-                                                <button className="action-btn action-btn-danger" title="O'chirish" onClick={() => setDeleteStaff(staff)}>
+                                                </button>}
+                                                {canManage && <button className="action-btn action-btn-danger" title="O'chirish" onClick={() => setDeleteStaff(staff)}>
                                                     <Trash2 size={13} />
-                                                </button>
+                                                </button>}
                                             </div>
                                         </td>
                                     </tr>

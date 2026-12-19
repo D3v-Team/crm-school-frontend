@@ -34,6 +34,7 @@ export default function Sidebar({ open, mobileOpen, isMobile, onClose }) {
         role === 'parent'      ? 'Ota-ona'     :
         role === 'hr'          ? 'HR'          :
         role === 'cashier'     ? 'Kassir'      :
+        role === 'zavuch'      ? 'Zavuch'      :
         role === 'dev'         ? 'Developer'   :
         role ? role : 'Foydalanuvchi';
 

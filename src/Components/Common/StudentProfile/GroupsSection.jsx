@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useState } from "react";
+import { can } from "../../../app/permissions/roles";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useUnassignGroupMutation } from "../../../store/services/student.api";
@@ -17,7 +18,7 @@ const joinedDate = (group) => {
 export default function GroupsSection({ student, onRefresh }) {
     const dispatch = useDispatch();
     const { role, userId } = useSelector((state) => state.auth);
-    const canManage = role === "admin" || role === "super_admin";
+    const canManage = can(role, "assignStudentGroup");
     const [removeGroup, { isLoading }] = useUnassignGroupMutation();
     const [pendingGroup, setPendingGroup] = useState(null);
     const groups = student?.groups || [];

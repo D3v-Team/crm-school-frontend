@@ -1,4 +1,5 @@
 import { useParams, NavLink, useNavigate } from "react-router-dom";
+import { can } from '../../../app/permissions/roles';
 import { useState, useEffect, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { useGetStudentByIdQuery } from "../../../store/services/student.api";
@@ -667,7 +668,7 @@ export default function StudentProfile() {
     const { id } = useParams();
     const navigate = useNavigate();
     const { data, isLoading, error, refetch } = useGetStudentByIdQuery(id, { skip: !id });
-    const [tab, setTab] = useState('payments');
+    const [tab, setTab] = useState(() => can(authRole, 'payments') ? 'payments' : 'schedule');
     const student = data?.data || data;
     const authRole   = useSelector(s => s.auth.role);
     const authRoleForExport = authRole === 'admin' || authRole === 'super_admin';
@@ -688,7 +689,7 @@ export default function StudentProfile() {
 
     // Barcha rollar uchun bir xil tablar
     const tabDefs = [
-        { key:'payments',   label:"To'lovlar",         icon: CreditCard   },
+        ...(can(authRole, 'payments') ? [{ key:'payments',   label:"To'lovlar",         icon: CreditCard   }] : []),
         ...(authRole !== 'cashier' ? [{ key:'schedule', label:'Haftalik jadval', icon: CalendarDays }] : []),
         ...(authRole !== 'cashier' ? [{ key:'attendance', label:"Davomat va baholar", icon: ClipboardList }] : []),
         { key:'parent',     label:"Ota-ona",            icon: Users        },
@@ -779,7 +780,7 @@ export default function StudentProfile() {
                 {tab === 'schedule'   && <StudentScheduleTab studentId={id} />}
                 {tab === 'attendance' && <AttendanceTab studentId={id} />}
                 {tab === 'parent'     && <ParentInfo student={student} onRefetch={refetch} canViewParentProfile={authRoleForExport} canManageParent={authRoleForExport} />}
-                {tab === 'entryexit'  && <EntryExitTab studentId={id} isAdmin={authRoleForExport} />}
+                {tab === 'entryexit'  && <EntryExitTab studentId={id} isAdmin={can(authRole, 'attendanceAdmin')} />}
             </div>
         </div>
     );

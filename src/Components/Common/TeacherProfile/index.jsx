@@ -8,7 +8,7 @@ import UserFaceActions from "./UserFaceActions";
 
 const ROLE_MAP = {
     teacher:'O\'qituvchi', admin:'Administrator',
-    super_admin:'Super Admin', hr:'HR', cashier:'Kassir',
+    super_admin:'Super Admin', hr:'HR', cashier:'Kassir', zavuch:'Zavuch',
 };
 
 export default function TeacherProfile() {

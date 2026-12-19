@@ -20,6 +20,7 @@ import { studentAttendanceApi } from './services/student-attendance.api';
 import { schoolApi } from './services/school.api';
 import { userAttendanceApi } from './services/user-attendance.api';
 import { expenseApi } from './services/expense.api';
+import { substitutionApi } from './services/substitution.api';
 
 /* ── API'lar orasidagi kesh invalidatsiyasi ──
    O'quvchi guruh a'zoligi ikki tomondan o'zgaradi (student.api va group.api),
@@ -117,6 +118,7 @@ export const store = configureStore({
         [schoolApi.reducerPath]: schoolApi.reducer,
         [userAttendanceApi.reducerPath]: userAttendanceApi.reducer,
         [expenseApi.reducerPath]: expenseApi.reducer,
+        [substitutionApi.reducerPath]: substitutionApi.reducer,
     },
     middleware: (g) =>
         g().prepend(crossInvalidation.middleware).concat(
@@ -138,6 +140,7 @@ export const store = configureStore({
             schoolApi.middleware,
             userAttendanceApi.middleware,
             expenseApi.middleware,
+            substitutionApi.middleware,
         ),
 });
 

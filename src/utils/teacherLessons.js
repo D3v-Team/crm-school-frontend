@@ -8,6 +8,8 @@ export const lessonTeacherId = (lesson) => lesson?.teacher_id ?? lesson?.teacher
 
 /* teacher_id bo'lmasa (eski javob) — yashirmaymiz, faqat aniq boshqa o'qituvchiniki bo'lsa yashiramiz */
 export const isOwnLesson = (lesson, userId) => {
+    // Zamena: o'rinbosar shu darsga davomat va baho qo'yadi, shuning uchun unga ham ko'rinadi
+    if (userId && lesson?.substitute_teacher_id && String(lesson.substitute_teacher_id) === String(userId)) return true;
     const teacherId = lessonTeacherId(lesson);
     return !teacherId || !userId || String(teacherId) === String(userId);
 };
