@@ -77,7 +77,7 @@ export function CandidatesModal({ lesson, date, onClose, onSaved }) {
                     {current && <div style={{ marginTop: 6 }}><SubstitutionBadge substitution={current} /></div>}
                 </div>
 
-                <div className="search-input-wrap" style={{ maxWidth: "100%" }}>
+                <div className="search-input-wrap" style={{ maxWidth: "100%", flex: "none" }}>
                     <Search className="search-icon" size={16} />
                     <input className="search-input" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="O'qituvchi ismi..." />
                 </div>
